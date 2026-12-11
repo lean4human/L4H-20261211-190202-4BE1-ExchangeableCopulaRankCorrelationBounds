@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower orthant has the same measure as the closed rectangle from the origin on the square, including at an edge.",
+      "clause": "copula-law",
+      "conclusion": "Extension by zero from the unit square preserves the law and the values of the rectangular cumulative distribution function.",
+      "definitions": "Each coordinate pushforward is Lebesgue measure restricted to the unit interval. The joint distribution function is the real measure of a lower orthant.",
+      "dependencies": "The coordinate projections are measurable and the closed lower orthants are Borel sets on the real plane.",
+      "hypotheses": "Total mass one gives a probability law. The two marginal support conditions concentrate both coordinates on the unit interval almost surely.",
+      "nonvacuity": "The product of two uniform probability laws on the unit interval meets the mass and pushforward conditions.",
+      "quantifiers": "The problem ranges over every bivariate copula. Lean ranges over every real-plane Borel measure satisfying the stated mass and marginal conditions.",
+      "scope_and_credit": "Section Two on printed pages three and four introduces the associated doubly stochastic measure for every bivariate copula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed intervals include the boundary and the diagonal among the points where symmetry is required.",
+      "clause": "exchangeability",
+      "conclusion": "Equality with the transpose is the membership condition for the exchangeable class in the original conjecture.",
+      "definitions": "Swapping the two arguments gives the transpose as defined at the start of printed page four.",
+      "dependencies": "The original association between a copula and its doubly stochastic measure identifies the Lean distribution function with the copula.",
+      "hypotheses": "The symmetry is imposed on the joint distribution function throughout the unit square together with the two uniform marginals.",
+      "nonvacuity": "Independent uniform coordinates and equal uniform coordinates both give symmetric joint distribution functions.",
+      "quantifiers": "Each of the two real coordinates is quantified over its entire closed unit interval for every law.",
+      "scope_and_credit": "The exchangeability condition is the scope of the original C One conjecture in Schreyer, Paulin and Trutschnig, printed page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real-plane integration agrees with integration over the closed square by concentration of the law. Both integrands are bounded on that square.",
+      "clause": "rank-coefficients",
+      "conclusion": "The real integrals use the two quantities in the same order and with the same constants as the original two equations.",
+      "definitions": "Kendall’s coefficient is four times the expectation of the joint distribution function minus one. Spearman’s coefficient is twelve times the expected coordinate product minus three.",
+      "dependencies": "Continuity of the copula on the square and measurability of the coordinate product give integrability under the finite law.",
+      "hypotheses": "The probability law is concentrated on the unit square and the distribution function takes values in the closed unit interval there.",
+      "nonvacuity": "Independent uniform coordinates give both coefficients zero. The laws of equal and opposite uniform coordinates realize the extreme signs.",
+      "quantifiers": "The two coefficients are computed from the same law as the copula quantified in the conjecture.",
+      "scope_and_credit": "The original definitions are equations one and two on printed page two. They fix the coefficients used in every branch of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first knot is one. Adjacent branches agree at shared knots on printed page nine, and the knots decrease to minus one.",
+      "clause": "universal-boundary",
+      "conclusion": "The Lean formula supplies both the odd negative lower branch and the branches of the reflected upper comparison.",
+      "definitions": "The knot is minus one plus two divided by the index. The branch constants and negative radical term are those of equation eighteen.",
+      "dependencies": "The product of the radical base and its square root represents the power of three halves throughout the active branches.",
+      "hypotheses": "The closed band starts at its own knot. Throughout that band the radical base is nonnegative and its denominator is positive.",
+      "nonvacuity": "The indexed bands cover every input strictly above minus one through one. The index two band is the entire closed interval from zero to one.",
+      "quantifiers": "The universal function has a branch for each natural index from two onward and the left endpoint is accounted for in the reflected upper clause.",
+      "scope_and_credit": "Equations eighteen through twenty define this universal function. Theorem Three dot Six proves the all-copula bound, with earlier conjecture credit in Remark Three dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second even expression is minimal at the left knot and the first at the right knot. Their values there are the corresponding knot values of the neighboring odd branches.",
+      "clause": "negative-lower-branches",
+      "conclusion": "The parity calculation supplies the correct lower function value to be compared with the Spearman correlation in the indexed obligation.",
+      "definitions": "The odd branch uses the universal boundary. The even branch takes the minimum of the two expressions with their distinct coefficients, constant numerators, radical bases and denominators.",
+      "dependencies": "The square roots of the index minus one and the index minus two in the even denominators are positive for every eligible even index.",
+      "hypotheses": "Every even index admitted by the target is at least four. At the left knot the two radical bases are two over the index and zero, and both increase with the input.",
+      "nonvacuity": "The negative bands cover the interval strictly above minus one through zero. The source reports attainment across the whole Kendall range.",
+      "quantifiers": "The lower indexed clauses are required for every natural index at least three whose band contains Kendall tau.",
+      "scope_and_credit": "Both parity cases are part of the original exchangeable lower curve of C One on printed page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a shared knot both implications activate and their bound values coincide at the universal knot value.",
+      "clause": "negative-lower-obligation",
+      "conclusion": "The selected expression lies weakly below Spearman rho, so equality with the lower curve is allowed.",
+      "definitions": "The lower expression is the parity branch value calculated for this same index and this same copula.",
+      "dependencies": "The indexed implication uses the band, parity and power definitions checked against printed pages eight, nine and eighteen.",
+      "hypotheses": "The closed band test uses the copula’s own Kendall coefficient, which also supplies the argument of the lower expression.",
+      "nonvacuity": "Every negative input strictly above minus one lies in one of these bands. The paper reports exchangeable examples of lower-curve attainment.",
+      "quantifiers": "The implication holds for each admissible law and every natural index at least three with its Kendall tau in that indexed band.",
+      "scope_and_credit": "This is the negative portion of the substantive universal lower conjecture posed by the three paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed cases omit the limiting endpoint. The attainment statement includes it and the universal theorem determines its unique possible Spearman value.",
+      "clause": "lower-endpoint",
+      "conclusion": "The lower endpoint compares minus one weakly below the Spearman coefficient. The reflected upper comparison there gives minus one as well.",
+      "definitions": "The completed lower function takes the value minus one at the endpoint forced by the original universal region.",
+      "dependencies": "Theorem Three dot Six, using equations eighteen through twenty, fixes both extreme endpoint values for the full copula class.",
+      "hypotheses": "The negative endpoint is isolated from the indexed bands, whose lower knots stay strictly above minus one.",
+      "nonvacuity": "A uniform variable paired with one minus itself gives the exchangeable lower Fréchet–Hoeffding copula and realizes this endpoint.",
+      "quantifiers": "Every eligible copula is subject to the separate clause when its Kendall coefficient is exactly minus one.",
+      "scope_and_credit": "The endpoint value follows from the authors’ universal theorem and their endpoint-inclusive report about attainment of the lower curve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero this expression and the neighboring odd branch equal minus one half. At the breakpoint the two positive expressions equal one quarter minus three eighths of the square root of two.",
+      "clause": "first-nonnegative-lower",
+      "conclusion": "The first nonnegative expression is required to lie weakly below the Spearman coefficient of the same copula.",
+      "definitions": "The expression is half of minus one plus six times the coefficient minus three times its power of three halves.",
+      "dependencies": "The nonnegative argument to the square root permits the power of three halves to be written as the argument times its square root.",
+      "hypotheses": "The breakpoint is half of three minus twice the square root of two. Both zero and the breakpoint are included.",
+      "nonvacuity": "The breakpoint is positive, and the independent uniform copula is exchangeable and realizes the zero input of this branch.",
+      "quantifiers": "Each admissible copula is subject to this branch when its Kendall coefficient is between zero and the given breakpoint.",
+      "scope_and_credit": "This is the first nonnegative branch proposed in the lower curve of the authors’ conjecture C One on printed page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula agrees with the first positive branch at the breakpoint and gives the lower value one at tau equal to one.",
+      "clause": "second-nonnegative-lower",
+      "conclusion": "The lower expression is required to be less than or equal to Spearman rho, including at the upper endpoint.",
+      "definitions": "The value is minus four ninths plus the coefficient plus one eighteenth of the power of three halves of one plus three times the coefficient.",
+      "dependencies": "The product with the real square root agrees with the paper’s fractional power throughout the active domain.",
+      "hypotheses": "The closed interval gives exactly the original domain for this expression and keeps the radical base positive.",
+      "nonvacuity": "Equal uniform coordinates are exchangeable and realize Kendall tau equal to one within this branch.",
+      "quantifiers": "Each admissible copula is subject to this branch when its Kendall coefficient lies between the breakpoint and one.",
+      "scope_and_credit": "The last row of the original C One lower curve is due to the same three authors and has the same weak comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The isolated reflected input of minus one gives the upper endpoint. Adjacent applicable branches agree at every shared knot.",
+      "clause": "reflected-upper-obligation",
+      "conclusion": "The Spearman coefficient is at most the reflected branch value. For tau equal to one the reflected upper value is one.",
+      "definitions": "The right side is the negative of the universal lower function at negative tau, with the same knots and branch expression.",
+      "dependencies": "The upper comparison uses the same rank coefficients and universal boundary. Theorem Three dot Six proves it for all bivariate copulas.",
+      "hypotheses": "The rank domain ensures that the reflected input is either the left endpoint or lies in an indexed closed band.",
+      "nonvacuity": "Equal uniform coordinates realize the isolated endpoint, and independent uniform coordinates realize the zero input of the index two branch.",
+      "quantifiers": "The upper comparison is universal over eligible copulas and uses every index at least two whose closed band contains negative tau.",
+      "scope_and_credit": "The right side is included in the original C One statement. Its proof belongs to the paper’s all-copula theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f99db363b11c5f01d567f1f2ebb83e050873c84699d4762c3fde4feec3baeed",
+  "repository": "lean4human/L4H-20261211-190202-4BE1-ExchangeableCopulaRankCorrelationBounds",
+  "reviewer_operation": "site-review-LzH6s9tW_auy1HwBgQOBUCyFOlwMqYtDSB2tJssdARM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page eighteen states a universal two-sided inequality for exchangeable copulas. The frozen law and rank definitions agree with printed pages two through four. The lower clauses cover both integer parities, the two nonnegative branches, and the endpoint whose value the universal region forces. The upper clauses cover all reflected bands and their isolated endpoint by equations eighteen through twenty. The overlapping closed domains agree at their endpoints. The authors’ reported pointwise attainment is separate source evidence about sharpness of the candidate lower curve.",
+  "source_digest": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6",
+  "target_id": "proposition"
+}
