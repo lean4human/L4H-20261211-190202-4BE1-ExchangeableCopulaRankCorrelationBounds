@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190202-4BE1-ExchangeableCopulaRankCorrelationBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The authors conjecture that every exchangeable bivariate copula satisfies the following bounds.\n$$\nL_{\\mathrm{ex}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)\\le -\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\nFor each integer \\(n\\ge 2\\), let \\(k_n=-1+2/n\\) and \\(I_n=[k_n,k_{n-1}]\\), where \\(k_1=1\\). The function \\(\\Phi\\) equals \\(-1\\) at \\(t=-1\\) and equals \\(\\Phi_n(t)\\) on \\(I_n\\).\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$\n\nFor each even integer \\(n\\ge 4\\) and \\(t\\in I_n\\), define the two expressions used in the even branch.\n$$\n\\begin{aligned}\nB_n(t)&=\\frac{3t}{n+1}-\\frac{2+(n-1)n}{(n+1)^2}\n -\\frac{(n-3)\\bigl(n-1+(n+1)t\\bigr)^{3/2}}{2(n+1)^2\\sqrt{n-1}},\\\\\nD_n(t)&=\\frac{3t}{n}-\\frac{(n-2)^2+n}{n^2}\n -\\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\\sqrt{n-2}}.\n\\end{aligned}\n$$\n\nSet \\(b=(3-2\\sqrt{2})/2\\). The lower bound is given by the following cases.\n$$\nL_{\\mathrm{ex}}(t)=\n\\begin{cases}\n-1 & t=-1,\\\\\n\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{odd},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{even},\\\\\n\\dfrac{-1+6t-3t^{3/2}}{2} & 0\\le t\\le b,\\\\\n-\\dfrac{4}{9}+t+\\dfrac{(1+3t)^{3/2}}{18} & b\\le t\\le 1.\n\\end{cases}\n$$\n\nAt \\(t=-1\\), the universal bounds force \\(\\rho=-1\\). The authors report that the proposed lower boundary is attained at every \\(t\\in[-1,1]\\), which fixes the endpoint omitted from the printed cases.",
+          "title": "Kendall and Spearman rank bounds for exchangeable copulas",
+          "value": "The conjecture asks whether the proposed piecewise lower curve gives a sharp bound on Spearman’s rank correlation at fixed Kendall rank correlation for exchangeable bivariate copulas. The statement includes the universal upper inequality from the same paper."
+        },
+        "zh": {
+          "statement": "作者猜想，每一个可交换二元 copula 都满足下列不等式。\n$$\nL_{\\mathrm{ex}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)\\le -\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\n对每个整数 \\(n\\ge 2\\)，记 \\(k_n=-1+2/n\\) 和 \\(I_n=[k_n,k_{n-1}]\\)，其中 \\(k_1=1\\)。函数 \\(\\Phi\\) 在 \\(t=-1\\) 时等于 \\(-1\\)，在 \\(I_n\\) 上等于 \\(\\Phi_n(t)\\)。\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$\n\n对于每个偶整数 \\(n\\ge 4\\) 和 \\(t\\in I_n\\)，偶数分支使用以下两个表达式。\n$$\n\\begin{aligned}\nB_n(t)&=\\frac{3t}{n+1}-\\frac{2+(n-1)n}{(n+1)^2}\n -\\frac{(n-3)\\bigl(n-1+(n+1)t\\bigr)^{3/2}}{2(n+1)^2\\sqrt{n-1}},\\\\\nD_n(t)&=\\frac{3t}{n}-\\frac{(n-2)^2+n}{n^2}\n -\\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\\sqrt{n-2}}.\n\\end{aligned}\n$$\n\n记 \\(b=(3-2\\sqrt{2})/2\\)。分段下界如下。\n$$\nL_{\\mathrm{ex}}(t)=\n\\begin{cases}\n-1 & t=-1,\\\\\n\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{为奇数},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{为偶数},\\\\\n\\dfrac{-1+6t-3t^{3/2}}{2} & 0\\le t\\le b,\\\\\n-\\dfrac{4}{9}+t+\\dfrac{(1+3t)^{3/2}}{18} & b\\le t\\le 1.\n\\end{cases}\n$$\n\n在 \\(t=-1\\) 时，全类界给出 \\(\\rho=-1\\)。作者说明每个 \\(t\\in[-1,1]\\) 都能达到所提下界，由此确定印刷分段表省略的端点。",
+          "title": "可交换 copula 的 Kendall 与 Spearman 秩相关界",
+          "value": "本猜想询问在给定 Kendall 秩相关系数时，原文提出的分段曲线是否给出可交换二元 copula 的 Spearman 秩相关系数的尖锐下界。题面保留同篇论文的全类上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuela Schreyer",
+          "Roland Paulin",
+          "Wolfgang Trutschnig"
+        ],
+        "locator": "Section Six, printed page eighteen, Conjecture C One. The rank coefficients are defined on printed page two, the transpose on printed pages three and four, and the universal boundary function on printed pages eight and nine.",
+        "path": "README.md",
+        "prior_credit": "Schreyer, Paulin and Trutschnig posed the conjecture, proved the upper inequality for all bivariate copulas in Theorem Three dot Six, and reported attainment of the proposed lower curve for exchangeable copulas immediately after the list of conjectures.",
+        "revision": "306996533976651607dd77d8ae0b4d32debe413e",
+        "sha256": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6"
+      },
+      "state": "preparing",
+      "target_digest": "e6aef7bb8c5f8dc4e36eddb29381d45a76a44adc3121e1fb5e383e3997877927"
+    }
+  }
 }
