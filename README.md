@@ -1,3 +1,57 @@
+# Kendall and Spearman rank bounds for exchangeable copulas
+
+## Original statement
+
+The authors conjecture that every exchangeable bivariate copula satisfies the following bounds.
+$$
+L_{\mathrm{ex}}\bigl(\tau(A)\bigr)\le \rho(A)\le -\Phi\bigl(-\tau(A)\bigr).
+$$
+
+For each integer \(n\ge 2\), let \(k_n=-1+2/n\) and \(I_n=[k_n,k_{n-1}]\), where \(k_1=1\). The function \(\Phi\) equals \(-1\) at \(t=-1\) and equals \(\Phi_n(t)\) on \(I_n\).
+$$
+\Phi_n(t)
+=-1-\frac{4}{n^2}+\frac{3}{n}+\frac{3t}{n}
+-\frac{(n-2)(n-2+nt)^{3/2}}{\sqrt{2}\,n^2\sqrt{n-1}}.
+$$
+
+For each even integer \(n\ge 4\) and \(t\in I_n\), define the two expressions used in the even branch.
+$$
+\begin{aligned}
+B_n(t)&=\frac{3t}{n+1}-\frac{2+(n-1)n}{(n+1)^2}
+ -\frac{(n-3)\bigl(n-1+(n+1)t\bigr)^{3/2}}{2(n+1)^2\sqrt{n-1}},\\
+D_n(t)&=\frac{3t}{n}-\frac{(n-2)^2+n}{n^2}
+ -\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\sqrt{n-2}}.
+\end{aligned}
+$$
+
+Set \(b=(3-2\sqrt{2})/2\). The lower bound is given by the following cases.
+$$
+L_{\mathrm{ex}}(t)=
+\begin{cases}
+-1 & t=-1,\\
+\Phi(t) & t\in I_n,\ n\ge 3\ \text{odd},\\
+\min\{B_n(t),D_n(t)\} & t\in I_n,\ n\ge 3\ \text{even},\\
+\dfrac{-1+6t-3t^{3/2}}{2} & 0\le t\le b,\\
+-\dfrac{4}{9}+t+\dfrac{(1+3t)^{3/2}}{18} & b\le t\le 1.
+\end{cases}
+$$
+
+At \(t=-1\), the universal bounds force \(\rho=-1\). The authors report that the proposed lower boundary is attained at every \(t\in[-1,1]\), which fixes the endpoint omitted from the printed cases.
+
+## Source or original work
+
+Manuela Schreyer, Roland Paulin and Wolfgang Trutschnig, On the exact region determined by Kendall’s tau and Spearman’s rho. Conjecture C One in Section Six, printed page eighteen, of the arXiv version dated April twenty, twenty seventeen.
+
+## Definitions and assumptions
+
+Let \(A\) be any bivariate copula and let \(\mu_A\) be its Borel probability measure on \([0,1]^2\). Both marginals of \(\mu_A\) are Lebesgue measure on \([0,1]\), and \(A(u,v)=\mu_A([0,u]\times[0,v])\). Assume \(A(u,v)=A(v,u)\) for every \(u,v\in[0,1]\). Define Kendall’s tau and Spearman’s rho by
+$$
+\tau(A)=4\int_{[0,1]^2} A(u,v)\,d\mu_A(u,v)-1,\qquad
+\rho(A)=12\int_{[0,1]^2}uv\,d\mu_A(u,v)-3.
+$$
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
