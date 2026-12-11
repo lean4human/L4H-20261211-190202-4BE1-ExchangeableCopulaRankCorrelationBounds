@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(A\\) be any bivariate copula and let \\(\\mu_A\\) be its Borel probability measure on \\([0,1]^2\\). Both marginals of \\(\\mu_A\\) are Lebesgue measure on \\([0,1]\\), and \\(A(u,v)=\\mu_A([0,u]\\times[0,v])\\).",
+      "id": "copula-law",
+      "lean_fragment": "let uniform : Measure ℝ := volume.restrict (Set.Icc (0 : ℝ) 1)\n  ∀ μ : Measure (ℝ × ℝ),\n    μ Set.univ = 1 →\n    Measure.map Prod.fst μ = uniform →\n    Measure.map Prod.snd μ = uniform →\n    let cdf := fun x y : ℝ => (μ {p : ℝ × ℝ | p.1 ≤ x ∧ p.2 ≤ y}).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume \\(A(u,v)=A(v,u)\\) for every \\(u,v\\in[0,1]\\).",
+      "id": "exchangeability",
+      "lean_fragment": "(∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ Set.Icc (0 : ℝ) 1, cdf x y = cdf y x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define Kendall’s tau and Spearman’s rho by\n$$\n\\tau(A)=4\\int_{[0,1]^2} A(u,v)\\,d\\mu_A(u,v)-1,\\qquad\n\\rho(A)=12\\int_{[0,1]^2}uv\\,d\\mu_A(u,v)-3.\n$$",
+      "id": "rank-coefficients",
+      "lean_fragment": "let tau : ℝ := 4 * (∫ p, cdf p.1 p.2 ∂μ) - 1\n    let rho : ℝ := 12 * (∫ p, p.1 * p.2 ∂μ) - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer \\(n\\ge 2\\), let \\(k_n=-1+2/n\\) and \\(I_n=[k_n,k_{n-1}]\\), where \\(k_1=1\\). The function \\(\\Phi\\) equals \\(-1\\) at \\(t=-1\\) and equals \\(\\Phi_n(t)\\) on \\(I_n\\).\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$",
+      "id": "universal-boundary",
+      "lean_fragment": "let threeHalves := fun t : ℝ => t * Real.sqrt t\n  let knot := fun n : ℕ => -1 + 2 / (n : ℝ)\n  let band := fun n : ℕ => Set.Icc (knot n) (knot (n - 1))\n  let phi := fun (index : ℕ) (t : ℝ) =>\n    let n : ℝ := (index : ℝ)\n    -1 - 4 / n ^ 2 + 3 / n + 3 * t / n -\n      (n - 2) * threeHalves (n - 2 + n * t) / (Real.sqrt 2 * n ^ 2 * Real.sqrt (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each even integer \\(n\\ge 4\\) and \\(t\\in I_n\\), define the two expressions used in the even branch.\n$$\n\\begin{aligned}\nB_n(t)&=\\frac{3t}{n+1}-\\frac{2+(n-1)n}{(n+1)^2}\n -\\frac{(n-3)\\bigl(n-1+(n+1)t\\bigr)^{3/2}}{2(n+1)^2\\sqrt{n-1}},\\\\\nD_n(t)&=\\frac{3t}{n}-\\frac{(n-2)^2+n}{n^2}\n -\\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\\sqrt{n-2}}.\n\\end{aligned}\n$$\n\nSet \\(b=(3-2\\sqrt{2})/2\\). The lower bound is given by the following cases.\n$$\nL_{\\mathrm{ex}}(t)=\n\\begin{cases}\n-1 & t=-1,\\\\\n\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{odd},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{even},\\\\",
+      "id": "negative-lower-branches",
+      "lean_fragment": "let exchangeableNegative := fun (index : ℕ) (t : ℝ) =>\n    let n : ℝ := (index : ℝ)\n    if index % 2 = 1 then phi index t\n    else\n      min\n        (3 * t / (n + 1) - (2 + (n - 1) * n) / (n + 1) ^ 2 -\n          (n - 3) * threeHalves (n - 1 + (n + 1) * t) / (2 * (n + 1) ^ 2 * Real.sqrt (n - 1)))\n        (3 * t / n - ((n - 2) ^ 2 + n) / n ^ 2 -\n          (n - 4) * threeHalves (n - 2 + n * t) / (2 * n ^ 2 * Real.sqrt (n - 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{odd},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{even},\\\\",
+      "id": "negative-lower-obligation",
+      "lean_fragment": "(∀ n : ℕ, 3 ≤ n → tau ∈ band n → exchangeableNegative n tau ≤ rho) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At \\(t=-1\\), the universal bounds force \\(\\rho=-1\\). The authors report that the proposed lower boundary is attained at every \\(t\\in[-1,1]\\), which fixes the endpoint omitted from the printed cases.",
+      "id": "lower-endpoint",
+      "lean_fragment": "(tau = -1 → -1 ≤ rho) ∧\n    (∀ n : ℕ, 3 ≤ n → tau ∈ band n → exchangeableNegative n tau ≤ rho) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{-1+6t-3t^{3/2}}{2} & 0\\le t\\le b,\\\\",
+      "id": "first-nonnegative-lower",
+      "lean_fragment": "(tau ∈ Set.Icc 0 breakpoint → (-1 + 6 * tau - 3 * threeHalves tau) / 2 ≤ rho) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-\\dfrac{4}{9}+t+\\dfrac{(1+3t)^{3/2}}{18} & b\\le t\\le 1.",
+      "id": "second-nonnegative-lower",
+      "lean_fragment": "(tau ∈ Set.Icc breakpoint 1 → -4 / 9 + tau + threeHalves (1 + 3 * tau) / 18 ≤ rho) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors conjecture that every exchangeable bivariate copula satisfies the following bounds.\n$$\nL_{\\mathrm{ex}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)\\le -\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\nFor each integer \\(n\\ge 2\\), let \\(k_n=-1+2/n\\) and \\(I_n=[k_n,k_{n-1}]\\), where \\(k_1=1\\). The function \\(\\Phi\\) equals \\(-1\\) at \\(t=-1\\) and equals \\(\\Phi_n(t)\\) on \\(I_n\\).\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$",
+      "id": "reflected-upper-obligation",
+      "lean_fragment": "(tau = 1 → rho ≤ 1) ∧\n    (∀ n : ℕ, 2 ≤ n → -tau ∈ band n → rho ≤ -phi n (-tau))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-306996533976651607dd77d8ae0b4d32debe413e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement uses probability laws with uniform marginals and symmetric joint distribution functions. It retains both inequalities, the odd and even lower branches, the two nonnegative branches, and the endpoint values.",
+      "credit": "Manuela Schreyer, Roland Paulin, and Wolfgang Trutschnig posed the exchangeable copula conjecture in Section Six. They proved the universal upper inequality and reported pointwise attainment of the proposed lower curve. The paper also credits Manuel Úbeda-Flores with an earlier conjecture of the universal bound in an unpublished working paper.",
+      "motivation": "Fixing Kendall’s rank correlation leaves a range of possible Spearman rank correlations. The conjecture asks whether coordinate exchangeability raises the sharp lower boundary to the piecewise curve proposed by the authors.",
+      "statement": "The authors conjecture that every exchangeable bivariate copula satisfies the following bounds.\n$$\nL_{\\mathrm{ex}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)\\le -\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\nFor each integer \\(n\\ge 2\\), let \\(k_n=-1+2/n\\) and \\(I_n=[k_n,k_{n-1}]\\), where \\(k_1=1\\). The function \\(\\Phi\\) equals \\(-1\\) at \\(t=-1\\) and equals \\(\\Phi_n(t)\\) on \\(I_n\\).\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$\n\nFor each even integer \\(n\\ge 4\\) and \\(t\\in I_n\\), define the two expressions used in the even branch.\n$$\n\\begin{aligned}\nB_n(t)&=\\frac{3t}{n+1}-\\frac{2+(n-1)n}{(n+1)^2}\n -\\frac{(n-3)\\bigl(n-1+(n+1)t\\bigr)^{3/2}}{2(n+1)^2\\sqrt{n-1}},\\\\\nD_n(t)&=\\frac{3t}{n}-\\frac{(n-2)^2+n}{n^2}\n -\\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\\sqrt{n-2}}.\n\\end{aligned}\n$$\n\nSet \\(b=(3-2\\sqrt{2})/2\\). The lower bound is given by the following cases.\n$$\nL_{\\mathrm{ex}}(t)=\n\\begin{cases}\n-1 & t=-1,\\\\\n\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{odd},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{even},\\\\\n\\dfrac{-1+6t-3t^{3/2}}{2} & 0\\le t\\le b,\\\\\n-\\dfrac{4}{9}+t+\\dfrac{(1+3t)^{3/2}}{18} & b\\le t\\le 1.\n\\end{cases}\n$$\n\nAt \\(t=-1\\), the universal bounds force \\(\\rho=-1\\). The authors report that the proposed lower boundary is attained at every \\(t\\in[-1,1]\\), which fixes the endpoint omitted from the printed cases.",
+      "title": "Kendall and Spearman rank bounds for exchangeable copulas"
+    },
+    "zh": {
+      "contribution": "Lean 用均匀边缘与对称的联合分布函数刻画可交换二元 copula，保留双侧不等式、按奇偶区分的负值分支、两个非负分支以及端点值。",
+      "credit": "Manuela Schreyer、Roland Paulin 与 Wolfgang Trutschnig 在第六节提出可交换 copula 的猜想，证明了全体二元 copula 的共同上界，并报告所提下界可以逐点达到。原文还记载 Manuel Úbeda-Flores 曾在未发表的工作论文里提出全类界的猜想。",
+      "motivation": "固定 Kendall 秩相关系数后，Spearman 秩相关系数仍可在一段范围内变化。原文猜想坐标可交换性使尖锐下界变为作者提出的分段曲线。",
+      "statement": "作者猜想，每一个可交换二元 copula 都满足下列不等式。\n$$\nL_{\\mathrm{ex}}\\bigl(\\tau(A)\\bigr)\\le \\rho(A)\\le -\\Phi\\bigl(-\\tau(A)\\bigr).\n$$\n\n对每个整数 \\(n\\ge 2\\)，记 \\(k_n=-1+2/n\\) 和 \\(I_n=[k_n,k_{n-1}]\\)，其中 \\(k_1=1\\)。函数 \\(\\Phi\\) 在 \\(t=-1\\) 时等于 \\(-1\\)，在 \\(I_n\\) 上等于 \\(\\Phi_n(t)\\)。\n$$\n\\Phi_n(t)\n=-1-\\frac{4}{n^2}+\\frac{3}{n}+\\frac{3t}{n}\n-\\frac{(n-2)(n-2+nt)^{3/2}}{\\sqrt{2}\\,n^2\\sqrt{n-1}}.\n$$\n\n对于每个偶整数 \\(n\\ge 4\\) 和 \\(t\\in I_n\\)，偶数分支使用以下两个表达式。\n$$\n\\begin{aligned}\nB_n(t)&=\\frac{3t}{n+1}-\\frac{2+(n-1)n}{(n+1)^2}\n -\\frac{(n-3)\\bigl(n-1+(n+1)t\\bigr)^{3/2}}{2(n+1)^2\\sqrt{n-1}},\\\\\nD_n(t)&=\\frac{3t}{n}-\\frac{(n-2)^2+n}{n^2}\n -\\frac{(n-4)(n-2+nt)^{3/2}}{2n^2\\sqrt{n-2}}.\n\\end{aligned}\n$$\n\n记 \\(b=(3-2\\sqrt{2})/2\\)。分段下界如下。\n$$\nL_{\\mathrm{ex}}(t)=\n\\begin{cases}\n-1 & t=-1,\\\\\n\\Phi(t) & t\\in I_n,\\ n\\ge 3\\ \\text{为奇数},\\\\\n\\min\\{B_n(t),D_n(t)\\} & t\\in I_n,\\ n\\ge 3\\ \\text{为偶数},\\\\\n\\dfrac{-1+6t-3t^{3/2}}{2} & 0\\le t\\le b,\\\\\n-\\dfrac{4}{9}+t+\\dfrac{(1+3t)^{3/2}}{18} & b\\le t\\le 1.\n\\end{cases}\n$$\n\n在 \\(t=-1\\) 时，全类界给出 \\(\\rho=-1\\)。作者说明每个 \\(t\\in[-1,1]\\) 都能达到所提下界，由此确定印刷分段表省略的端点。",
+      "title": "可交换 copula 的 Kendall 与 Spearman 秩相关界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190202-4BE1-ExchangeableCopulaRankCorrelationBounds",
+  "review_scope": {
+    "boundary_cases": "The negative endpoint of the lower curve is fixed by the universal region and the authors’ attainment statement. The reflected upper endpoint is one at tau equal to one. The branches agree at interior knots, at zero and at the positive breakpoint.",
+    "correspondence": {
+      "conclusion": "Each applicable lower branch bounds the Spearman correlation from below. The reflected universal boundary bounds the same correlation from above using the Kendall correlation of the same law.",
+      "correspondence": "The two uniform marginals concentrate the law on the closed square. The real-plane integrals give the original coefficients, and the branch implications evaluate both sides of the original comparison throughout the Kendall domain.",
+      "definitions": "The joint law and its transpose use printed pages three and four. The rank correlations are equations one and two. The universal branch formula and its bands are equations eighteen and nineteen.",
+      "hypotheses": "A Borel probability law on the real plane has both coordinate pushforwards uniform on the closed unit interval and a joint distribution function invariant under coordinate exchange there.",
+      "reviewer": "site-review-LzH6s9tW_auy1HwBgQOBUCyFOlwMqYtDSB2tJssdARM",
+      "scope": "The full C One inequality is registered under its original authors. Theorem Three dot Six covers the right side. The authors’ report of lower-curve attainment supplies context for sharpness, while the target concerns the universal inequality.",
+      "source_statement": "The frozen target is conjecture C One in Section Six on printed page eighteen of arXiv version two. The preceding sentence quantifies the conjecture over the exchangeable class."
+    },
+    "dependencies": "The measure, pushforward, square root, real integral and closed interval are Mathlib constructions. The target defines the copula distribution and boundary expressions locally. Theorem Three dot Six is a mathematical source for the universal upper bound and the endpoint values.",
+    "domains": "The marginal intervals and the piecewise bands are closed. Both rank correlations lie in the closed interval from minus one to one. Universal branches begin at index two and the negative exchangeable lower branches begin at index three.",
+    "nonvacuity": "The independent uniform law and the laws of equal and opposite uniform coordinates meet the exchangeability and marginal conditions. They realize tau zero, one and minus one. The authors report lower-curve attainment throughout this interval.",
+    "preparer": "site-publication-306996533976651607dd77d8ae0b4d32debe413e",
+    "reviewer": "site-review-LzH6s9tW_auy1HwBgQOBUCyFOlwMqYtDSB2tJssdARM",
+    "source_sha256": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6",
+    "target_digest": "e6aef7bb8c5f8dc4e36eddb29381d45a76a44adc3121e1fb5e383e3997877927"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuela Schreyer",
+      "Roland Paulin",
+      "Wolfgang Trutschnig"
+    ],
+    "locator": "Section Six, printed page eighteen, Conjecture C One. The rank coefficients are defined on printed page two, the transpose on printed pages three and four, and the universal boundary function on printed pages eight and nine.",
+    "path": "README.md",
+    "prior_credit": "Schreyer, Paulin and Trutschnig posed the conjecture, proved the upper inequality for all bivariate copulas in Theorem Three dot Six, and reported attainment of the proposed lower curve for exchangeable copulas immediately after the list of conjectures.",
+    "revision": "306996533976651607dd77d8ae0b4d32debe413e",
+    "sha256": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6"
+  },
+  "source_digest": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6",
+  "sources": {
+    "README.md": {
+      "sha256": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\ndef wishpool_target_prop : Prop :=\n  let threeHalves := fun t : ℝ => t * Real.sqrt t\n  let knot := fun n : ℕ => -1 + 2 / (n : ℝ)\n  let band := fun n : ℕ => Set.Icc (knot n) (knot (n - 1))\n  let phi := fun (index : ℕ) (t : ℝ) =>\n    let n : ℝ := (index : ℝ)\n    -1 - 4 / n ^ 2 + 3 / n + 3 * t / n -\n      (n - 2) * threeHalves (n - 2 + n * t) / (Real.sqrt 2 * n ^ 2 * Real.sqrt (n - 1))\n  let exchangeableNegative := fun (index : ℕ) (t : ℝ) =>\n    let n : ℝ := (index : ℝ)\n    if index % 2 = 1 then phi index t\n    else\n      min\n        (3 * t / (n + 1) - (2 + (n - 1) * n) / (n + 1) ^ 2 -\n          (n - 3) * threeHalves (n - 1 + (n + 1) * t) / (2 * (n + 1) ^ 2 * Real.sqrt (n - 1)))\n        (3 * t / n - ((n - 2) ^ 2 + n) / n ^ 2 -\n          (n - 4) * threeHalves (n - 2 + n * t) / (2 * n ^ 2 * Real.sqrt (n - 2)))\n  let breakpoint : ℝ := (3 - 2 * Real.sqrt 2) / 2\n  let uniform : Measure ℝ := volume.restrict (Set.Icc (0 : ℝ) 1)\n  ∀ μ : Measure (ℝ × ℝ),\n    μ Set.univ = 1 →\n    Measure.map Prod.fst μ = uniform →\n    Measure.map Prod.snd μ = uniform →\n    let cdf := fun x y : ℝ => (μ {p : ℝ × ℝ | p.1 ≤ x ∧ p.2 ≤ y}).toReal\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ y ∈ Set.Icc (0 : ℝ) 1, cdf x y = cdf y x) →\n    let tau : ℝ := 4 * (∫ p, cdf p.1 p.2 ∂μ) - 1\n    let rho : ℝ := 12 * (∫ p, p.1 * p.2 ∂μ) - 3\n    (tau = -1 → -1 ≤ rho) ∧\n    (∀ n : ℕ, 3 ≤ n → tau ∈ band n → exchangeableNegative n tau ≤ rho) ∧\n    (tau ∈ Set.Icc 0 breakpoint → (-1 + 6 * tau - 3 * threeHalves tau) / 2 ≤ rho) ∧\n    (tau ∈ Set.Icc breakpoint 1 → -4 / 9 + tau + threeHalves (1 + 3 * tau) / 18 ≤ rho) ∧\n    (tau = 1 → rho ≤ 1) ∧\n    (∀ n : ℕ, 2 ≤ n → -tau ∈ band n → rho ≤ -phi n (-tau))\n",
+    "state": "preparing",
+    "target_digest": "e6aef7bb8c5f8dc4e36eddb29381d45a76a44adc3121e1fb5e383e3997877927"
+  },
+  "target_id": "proposition"
+}
