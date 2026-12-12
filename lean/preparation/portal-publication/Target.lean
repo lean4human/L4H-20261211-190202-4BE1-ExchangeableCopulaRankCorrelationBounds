@@ -7,7 +7,7 @@ def wishpool_target_prop : Prop :=
   let knot := fun n : ℕ => -1 + 2 / (n : ℝ)
   let band := fun n : ℕ => Set.Icc (knot n) (knot (n - 1))
   let phi := fun (index : ℕ) (t : ℝ) =>
-    let n : ℝ := (index : ℝ)
+    let n : ℝ := (index : ℝ);
     -1 - 4 / n ^ 2 + 3 / n + 3 * t / n -
       (n - 2) * threeHalves (n - 2 + n * t) / (Real.sqrt 2 * n ^ 2 * Real.sqrt (n - 1))
   let exchangeableNegative := fun (index : ℕ) (t : ℝ) =>
