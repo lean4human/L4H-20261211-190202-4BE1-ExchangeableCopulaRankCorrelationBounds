@@ -24,6 +24,30 @@
           "value": "本猜想询问在给定 Kendall 秩相关系数时，原文提出的分段曲线是否给出可交换二元 copula 的 Spearman 秩相关系数的尖锐下界。题面保留同篇论文的全类上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The negative endpoint of the lower curve is fixed by the universal region and the authors’ attainment statement. The reflected upper endpoint is one at tau equal to one. The branches agree at interior knots, at zero and at the positive breakpoint.",
+        "correspondence": {
+          "conclusion": "Each applicable lower branch bounds the Spearman correlation from below. The reflected universal boundary bounds the same correlation from above using the Kendall correlation of the same law.",
+          "correspondence": "The two uniform marginals concentrate the law on the closed square. The real-plane integrals give the original coefficients, and the branch implications evaluate both sides of the original comparison throughout the Kendall domain.",
+          "definitions": "The joint law and its transpose use printed pages three and four. The rank correlations are equations one and two. The universal branch formula and its bands are equations eighteen and nineteen.",
+          "hypotheses": "A Borel probability law on the real plane has both coordinate pushforwards uniform on the closed unit interval and a joint distribution function invariant under coordinate exchange there.",
+          "reviewer": "site-review-H4AAVXCbmQ8PrGOCRV2gI4InrSo5rCKgE_P6WC_hHM0",
+          "scope": "The full C One inequality is registered under its original authors. Theorem Three dot Six covers the right side. The authors’ report of lower-curve attainment supplies context for sharpness, while the target concerns the universal inequality.",
+          "source_statement": "The frozen target is conjecture C One in Section Six on printed page eighteen of arXiv version two. The preceding sentence quantifies the conjecture over the exchangeable class."
+        },
+        "dependencies": "The measure, pushforward, square root, real integral and closed interval are Mathlib constructions. The target defines the copula distribution and boundary expressions locally. Theorem Three dot Six is a mathematical source for the universal upper bound and the endpoint values.",
+        "domains": "The marginal intervals and the piecewise bands are closed. Both rank correlations lie in the closed interval from minus one to one. Universal branches begin at index two and the negative exchangeable lower branches begin at index three.",
+        "evidence": {
+          "audit_sha256": "67f4951999f43aad1e55ce0d5f3bd7c675958e6be36b531b9c92e4c7a3319413",
+          "owner_pull_request": 2,
+          "proposal_sha256": "e439ee6e2d5f7e1ea70b26b557f8facc1284546f1d443eba259279a69517855f"
+        },
+        "nonvacuity": "The independent uniform law and the laws of equal and opposite uniform coordinates meet the exchangeability and marginal conditions. They realize tau zero, one and minus one. The authors report lower-curve attainment throughout this interval.",
+        "preparer": "site-publication-0eb77605deb43c4c871f421273beb434a7a67e9b",
+        "reviewer": "site-review-H4AAVXCbmQ8PrGOCRV2gI4InrSo5rCKgE_P6WC_hHM0",
+        "source_sha256": "8383d40fe53ebbafd5cc1c0e60138dc2402eccd6343f488dbc1c1faa9b118308",
+        "target_digest": "960691e8aee34d6bba6f162399f281aede77ce08ddcfc3a60694ce8040b762da"
+      },
       "source": {
         "authors": [
           "Manuela Schreyer",
@@ -36,7 +60,7 @@
         "revision": "0eb77605deb43c4c871f421273beb434a7a67e9b",
         "sha256": "8383d40fe53ebbafd5cc1c0e60138dc2402eccd6343f488dbc1c1faa9b118308"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "960691e8aee34d6bba6f162399f281aede77ce08ddcfc3a60694ce8040b762da"
     }
   }
