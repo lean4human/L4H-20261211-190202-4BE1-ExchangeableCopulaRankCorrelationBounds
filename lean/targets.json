@@ -33,11 +33,11 @@
         "locator": "Section Six, printed page eighteen, Conjecture C One. The rank coefficients are defined on printed page two, the transpose on printed pages three and four, and the universal boundary function on printed pages eight and nine.",
         "path": "README.md",
         "prior_credit": "Schreyer, Paulin and Trutschnig posed the conjecture, proved the upper inequality for all bivariate copulas in Theorem Three dot Six, and reported attainment of the proposed lower curve for exchangeable copulas immediately after the list of conjectures.",
-        "revision": "306996533976651607dd77d8ae0b4d32debe413e",
-        "sha256": "d519d23cafba2bba7873dea076d3b253400e52ae51c11fc38e18a862a13579d6"
+        "revision": "0eb77605deb43c4c871f421273beb434a7a67e9b",
+        "sha256": "8383d40fe53ebbafd5cc1c0e60138dc2402eccd6343f488dbc1c1faa9b118308"
       },
       "state": "preparing",
-      "target_digest": "e6aef7bb8c5f8dc4e36eddb29381d45a76a44adc3121e1fb5e383e3997877927"
+      "target_digest": "960691e8aee34d6bba6f162399f281aede77ce08ddcfc3a60694ce8040b762da"
     }
   }
 }
